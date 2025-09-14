@@ -5,7 +5,7 @@
 using namespace std;
 vector<list<int>>graph;
 unordered_set<int>visited;
-
+vector<int>v;
  void add(int src, int dest, bool bi_dir=true){
         graph[src].push_back(dest);
         if(bi_dir) graph[dest].push_back(src);
@@ -16,6 +16,7 @@ unordered_set<int>visited;
     visited.insert(curr);//mark visited
     for(auto neighbour:graph[curr]){
         if(visited.count(neighbour)==0){
+            cout<<neighbour;
             bool res=dfs(neighbour,end);
             if(res) return true;
         }

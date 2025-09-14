@@ -5,25 +5,36 @@
 using namespace std;
 vector<list<int>>graph;
 unordered_set<int>visited;
+vector<vector<int>>ans;
 
  void add(int src, int dest, bool bi_dir=true){
         graph[src].push_back(dest);
         if(bi_dir) graph[dest].push_back(src);
  }
 
- bool dfs(int curr,int end){
-    if(curr==end) return true;
+ void  dfs(int curr,int end,vector<int>&path){
+    if(curr==end){
+        path.push_back(curr);
+        ans.push_back(path);
+        path.pop_back();
+        return;
+    } 
     visited.insert(curr);//mark visited
+    path.push_back(curr);
     for(auto neighbour:graph[curr]){
         if(visited.count(neighbour)==0){
-            bool res=dfs(neighbour,end);
-            if(res) return true;
+           dfs(neighbour,end,path);
+            
         }
     }
-    return false;
+    path.pop_back();
+    visited.erase(curr);
+
+    return ;
  }
- bool anypath(int src,int dest){
-    return dfs(src,dest);
+ void allpath(int src,int dest){
+    vector<int>v;
+    dfs(src,dest,v);
  }
 
 int main(){
@@ -44,8 +55,13 @@ int main(){
     int x,y;
     cout<<"enter the two nodes of interest: ";
     cin>>x>>y;
-    if(anypath(x,y)==1) cout<<endl<<"path exists";
-    else cout<<endl<<"path doesn't exists";
+    allpath(x,y);
+    for(auto path:ans){
+        for(auto ele:path){
+            cout<<ele<<" ";
+        }
+        cout<<endl;
+    } 
    
 
 }

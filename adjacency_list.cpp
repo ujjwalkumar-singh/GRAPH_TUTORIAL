@@ -1,9 +1,13 @@
 #include<iostream>
 #include<vector>
 #include<list>
+#include<unordered_set>
 using namespace std;
 
 vector<list<int>>graph;
+unordered_set<int>visited;
+vector<int>path;
+vector<vector<int>>ans;
 //int v;//no of vertices
 void add_edge(int src,int dest,bool bi_dir=true){
         graph[src].push_back(dest);
@@ -21,6 +25,25 @@ void display(){
         cout<<endl;
     }
 }
+
+
+
+void dfs(int curr,int dest){
+    if(curr==dest){
+        return true;
+    }
+    visited.insert(curr);//mark visited
+    for(auto neighbour:graph[curr]){
+         if(visited.count(neighbour)==0){
+            if(dfs(neighbour,dest)==1) ;
+        }
+    }
+    
+   
+ }
+//  bool anypath(int src,int dest){
+//     return dfs(src,dest);
+//  }
  
 int main(){
    int v,e;
@@ -38,5 +61,14 @@ int main(){
    }
    cout<<"ujjwal";
    display();
+   dfs(0,6);
+   cout<<ans.size();
+   for(int i=0;i<ans.size();i++){
+    for(int j=0;j<ans[i].size();j++){
+        cout<<ans[i][j]<<" ";
+    }
+    cout<<endl;
+    }
+
   return 0;
 }
